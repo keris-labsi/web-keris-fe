@@ -66,8 +66,7 @@ export function AdminDashboardView() {
     const normalized = query.trim().toLowerCase();
     return apps.filter((app) => {
       const matchesCategory =
-        selectedCategory === ALL_CATEGORY ||
-        app.category === selectedCategory;
+        selectedCategory === ALL_CATEGORY || app.category === selectedCategory;
       const matchesQuery =
         !normalized ||
         app.name.toLowerCase().includes(normalized) ||
@@ -151,9 +150,7 @@ export function AdminDashboardView() {
         onSubmit={() => {
           const trimmed = query.trim();
           router.push(
-            trimmed
-              ? `/ai-mode?q=${encodeURIComponent(trimmed)}`
-              : "/ai-mode",
+            trimmed ? `/ai-mode?q=${encodeURIComponent(trimmed)}` : "/ai-mode",
           );
         }}
         placeholder="Cari aplikasi keuangan"

@@ -96,7 +96,12 @@ export function AdminLoginView() {
 
     if (mode === "register") {
       const trimmedName = fullName.trim();
-      if (!trimmedName || !trimmedEmail || !trimmedPassword || !confirmPassword) {
+      if (
+        !trimmedName ||
+        !trimmedEmail ||
+        !trimmedPassword ||
+        !confirmPassword
+      ) {
         setValidationError("Semua kolom wajib diisi.");
         return;
       }

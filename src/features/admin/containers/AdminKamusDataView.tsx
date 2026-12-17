@@ -2,10 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useState } from "react";
-import {
-  KAMUS_DATA_SECTIONS,
-  type KamusSectionId,
-} from "../kamus-data";
+import { KAMUS_DATA_SECTIONS, type KamusSectionId } from "../kamus-data";
 
 export function AdminKamusDataView() {
   const [activeSectionId, setActiveSectionId] =
