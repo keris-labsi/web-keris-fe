@@ -1,9 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PageHeading } from "@/shared/components/PageHeading";
 import { Button } from "@/shared/components/ui/Button";
-import { FilterChip } from "@/shared/components/ui/FilterChip";
 import { AppCard } from "../components/AppCard";
 import { useAppsQuery, useCategoriesQuery } from "../hooks";
 import type { AppCategory, AppDirectoryItem } from "../types";
@@ -54,81 +52,100 @@ export function AppDirectoryView() {
   }, [directoryItems, query, selectedCategory]);
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-5 py-8 md:px-8">
-      <PageHeading
-        title="Daftar Aplikasi"
-        description="Jelajahi hasil analisis sentimen dan ulasan pengguna dari berbagai aplikasi yang tersedia."
-      />
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-10 md:px-8">
+      {/* Header */}
+      <header className="flex flex-col gap-2">
+        <div className="inline-flex w-fit items-center gap-2 rounded-full bg-[#DDF1FA] px-3 py-1 text-[11px] font-semibold text-[#006F99]">
+          Katalog Publik · AppInsight
+        </div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-[28px] font-bold leading-[1.25] tracking-[-0.015em] text-[#192334] sm:text-[32px]">
+              Daftar Aplikasi
+            </h1>
+            <p className="max-w-2xl text-[14px] leading-[1.6] text-[#4B5C71]">
+              Jelajahi hasil analisis sentimen dan ulasan pengguna dari berbagai
+              aplikasi yang tersedia.
+            </p>
+          </div>
+          <span className="rounded-full border border-[#D6DEE8] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#4B5C71]">
+            Menampilkan{" "}
+            <strong className="font-semibold text-[#192334]">
+              {filteredApps.length}
+            </strong>{" "}
+            dari {directoryItems.length} aplikasi
+          </span>
+        </div>
+      </header>
 
-      <section className="flex flex-col gap-4 rounded-[12px] border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <label htmlFor="public-app-search" className="sr-only">
-              Cari aplikasi berdasarkan nama atau kategori
-            </label>
-            <input
-              id="public-app-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari nama aplikasi, kategori, atau Play Store ID..."
-              className="w-full rounded-lg border border-border bg-canvas px-4 py-2.5 text-[14px] text-text-primary placeholder:text-text-secondary focus:border-brand focus:bg-surface focus:outline-none"
+      {/* Search & Category Filter */}
+      <section className="flex flex-col gap-4 rounded-[16px] border border-[#D6DEE8] bg-white p-5 shadow-[0px_2px_8px_rgba(23,41,66,0.04)]">
+        <div className="relative">
+          <label htmlFor="public-app-search" className="sr-only">
+            Cari aplikasi berdasarkan nama atau kategori
+          </label>
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4B5C71]"
+          >
+            <path
+              d="M17.5 17.5L13.875 13.875M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <label htmlFor="public-category-select" className="sr-only">
-              Filter kategori
-            </label>
-            <select
-              id="public-category-select"
-              value={selectedCategory}
-              onChange={(event) => setSelectedCategory(event.target.value)}
-              className="rounded-lg border border-border bg-canvas px-3 py-2.5 text-[13px] font-medium text-text-primary focus:border-brand focus:bg-surface focus:outline-none"
-            >
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  Kategori: {category}
-                </option>
-              ))}
-            </select>
-          </div>
+          </svg>
+          <input
+            id="public-app-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Cari nama aplikasi, kategori, atau Play Store ID..."
+            className="h-[44px] w-full rounded-[12px] border border-[#D6DEE8] bg-[#F6F8FA] pr-4 pl-10 text-[14px] text-[#192334] placeholder:text-[#4B5C71] outline-none transition-colors focus:border-[#006F99] focus:bg-white"
+          />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {categories.map((category) => (
-              <FilterChip
+        <div className="flex flex-wrap items-center gap-2">
+          {categories.map((category) => {
+            const isActive = selectedCategory === category;
+            return (
+              <button
                 key={category}
-                active={selectedCategory === category}
+                type="button"
                 onClick={() => setSelectedCategory(category)}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                  isActive
+                    ? "border border-[#84BED6] bg-[#DDF1FA] text-[#006F99]"
+                    : "border border-[#D6DEE8] bg-white text-[#4B5C71] hover:border-[#84BED6]/70 hover:text-[#192334]"
+                }`}
               >
                 {category}
-              </FilterChip>
-            ))}
-          </div>
-          <span className="text-[12px] font-normal text-text-secondary">
-            Menampilkan {filteredApps.length} dari {directoryItems.length}{" "}
-            aplikasi
-          </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
+      {/* App Grid */}
       {appsQuery.isLoading ? (
         <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, idx) => (
+          {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-36 animate-pulse rounded-[12px] border border-border bg-surface p-5"
+              className="h-[172px] animate-pulse rounded-[16px] border border-[#D6DEE8] bg-white p-5"
             />
           ))}
         </section>
       ) : appsQuery.isError ? (
-        <section className="flex flex-col items-start gap-3 rounded-[12px] border border-danger/30 bg-danger-soft p-6">
-          <h2 className="text-[18px] font-bold text-text-primary">
+        <section className="flex flex-col items-start gap-3 rounded-[16px] border border-danger/30 bg-danger-soft p-6">
+          <h2 className="text-[18px] font-bold text-[#192334]">
             Gagal memuat daftar aplikasi
           </h2>
-          <p className="text-[14px] text-text-secondary">
+          <p className="text-[14px] text-[#4B5C71]">
             {appsQuery.error instanceof Error
               ? appsQuery.error.message
               : "Terjadi kesalahan saat menghubungi server."}
@@ -144,11 +161,11 @@ export function AppDirectoryView() {
           ))}
         </section>
       ) : (
-        <section className="flex flex-col items-start gap-3 rounded-[12px] border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
-          <h2 className="text-[18px] font-bold text-text-primary">
+        <section className="flex flex-col items-start gap-3 rounded-[16px] border border-[#D6DEE8] bg-white p-7 shadow-[0px_2px_8px_rgba(23,41,66,0.04)]">
+          <h2 className="text-[18px] font-bold text-[#192334]">
             Aplikasi tidak ditemukan
           </h2>
-          <p className="text-[14px] text-text-secondary">
+          <p className="text-[14px] text-[#4B5C71]">
             {directoryItems.length === 0
               ? "Belum ada aplikasi yang terdaftar di sistem."
               : `Tidak ada aplikasi yang cocok dengan pencarian “${query}” pada kategori ${selectedCategory}.`}
@@ -161,7 +178,7 @@ export function AppDirectoryView() {
                 setSelectedCategory("Semua");
               }}
             >
-              Reset filter
+              Reset pencarian
             </Button>
           ) : null}
         </section>

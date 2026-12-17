@@ -17,6 +17,13 @@ export async function fetchApps(): Promise<BackendApp[]> {
   return Array.isArray(res.data) ? res.data : [];
 }
 
+export async function fetchAppById(appId: string): Promise<BackendApp> {
+  const res = await apiClient.get<DataEnvelope<BackendApp>>(
+    `/api/v1/apps/${encodeURIComponent(appId)}`,
+  );
+  return res.data;
+}
+
 export async function createApps(
   payload: CreateAppPayload[],
 ): Promise<BackendApp[]> {
@@ -43,6 +50,12 @@ export async function updateApp({
     { auth: true },
   );
   return res.data;
+}
+
+export async function deleteApp(appId: string): Promise<void> {
+  await apiClient.delete(`/api/v1/apps/${encodeURIComponent(appId)}`, {
+    auth: true,
+  });
 }
 
 export async function fetchCategories(): Promise<BackendCategory[]> {

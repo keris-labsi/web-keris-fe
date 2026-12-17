@@ -27,6 +27,22 @@ export async function loginAdmin(payload: LoginPayload): Promise<string> {
   return accessToken;
 }
 
+export async function loginAccount(payload: LoginPayload): Promise<string> {
+  const accessToken = await apiClient.postText("/auth/login", payload);
+  const claims = decodeJwtClaims(accessToken);
+
+  setAccessToken(accessToken);
+  if (claims?.role === "admin") {
+    writeAdminSession({
+      email: payload.email,
+      name: "Admin Data",
+      loggedInAt: new Date().toISOString(),
+    });
+  }
+
+  return accessToken;
+}
+
 export async function registerUser(payload: RegisterPayload): Promise<void> {
   await apiClient.post("/auth/register", payload);
 }

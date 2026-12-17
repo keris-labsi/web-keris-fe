@@ -11,6 +11,7 @@ import {
   useCategoriesQuery,
   useCreateAppMutation,
   useCreateCategoryMutation,
+  useDeleteAppMutation,
   useUpdateAppMutation,
 } from "@/features/apps/hooks";
 import type { BackendApp } from "@/features/apps/types";
@@ -20,6 +21,7 @@ export function AdminAppsView() {
   const categoriesQuery = useCategoriesQuery();
   const createAppMutation = useCreateAppMutation();
   const updateAppMutation = useUpdateAppMutation();
+  const deleteAppMutation = useDeleteAppMutation();
   const createCategoryMutation = useCreateCategoryMutation();
 
   const [appName, setAppName] = useState("");
@@ -34,6 +36,8 @@ export function AdminAppsView() {
   const [editingApp, setEditingApp] = useState<BackendApp | null>(null);
   const [editName, setEditName] = useState("");
   const [editCategoryId, setEditCategoryId] = useState("");
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const apps = appsQuery.data ?? [];
   const categories = categoriesQuery.data ?? [];
@@ -113,6 +117,21 @@ export function AdminAppsView() {
       setEditingApp(null);
     } catch {
       // Handled by updateAppMutation.error
+    }
+  }
+
+  async function handleDeleteApp(appId: string) {
+    setDeleteError(null);
+    try {
+      await deleteAppMutation.mutateAsync(appId);
+      setConfirmDeleteId(null);
+      if (editingApp?.id === appId) {
+        setEditingApp(null);
+      }
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : "Gagal menghapus aplikasi.",
+      );
     }
   }
 
@@ -316,14 +335,55 @@ export function AdminAppsView() {
                       {app.category || "Tanpa kategori"}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => startEditing(app)}
-                    className="rounded-md border border-border bg-canvas px-2.5 py-0.5 text-[12px] font-medium text-text-secondary hover:border-brand hover:text-brand"
-                  >
-                    Ubah
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => startEditing(app)}
+                      className="cursor-pointer rounded-md border border-border bg-canvas px-2.5 py-0.5 text-[12px] font-medium text-text-secondary hover:border-brand hover:text-brand"
+                    >
+                      Ubah
+                    </button>
+                    {confirmDeleteId === app.id ? (
+                      <>
+                        <button
+                          type="button"
+                          disabled={deleteAppMutation.isPending}
+                          onClick={() => void handleDeleteApp(app.id)}
+                          className="cursor-pointer rounded-md border border-danger/40 bg-danger-soft px-2.5 py-0.5 text-[12px] font-medium text-danger hover:bg-danger hover:text-white disabled:opacity-60"
+                        >
+                          {deleteAppMutation.isPending
+                            ? "Menghapus..."
+                            : "Konfirmasi"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfirmDeleteId(null);
+                            setDeleteError(null);
+                          }}
+                          className="cursor-pointer rounded-md border border-border bg-canvas px-2 py-0.5 text-[12px] font-medium text-text-secondary hover:text-text-primary"
+                        >
+                          Batal
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setConfirmDeleteId(app.id);
+                          setDeleteError(null);
+                        }}
+                        className="cursor-pointer rounded-md border border-border bg-canvas px-2.5 py-0.5 text-[12px] font-medium text-danger hover:border-danger/40 hover:bg-danger-soft"
+                      >
+                        Hapus
+                      </button>
+                    )}
+                  </div>
                 </div>
+
+                {confirmDeleteId === app.id && deleteError ? (
+                  <p className="text-[12px] text-danger">{deleteError}</p>
+                ) : null}
 
                 <p className="truncate text-[13px] text-text-secondary">
                   Play Store ID: {app.play_store_id}

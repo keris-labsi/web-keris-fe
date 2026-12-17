@@ -2,26 +2,56 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
 import filkomLogo from "@/assets/filkom-logo.png";
-import { useLogoutMutation } from "@/features/auth/hooks";
 import {
   getServerAdminSnapshot,
   readAdminSession,
   subscribeAdminSession,
 } from "@/shared/lib/admin-auth";
+import { AccountSwitcher } from "./AccountSwitcher";
 import { AdminAuthGuard } from "./AdminAuthGuard";
 import { DatasetStatusCard } from "./DatasetStatusCard";
+import { SidebarNavIcon, type SidebarIconName } from "./SidebarNavIcon";
 
 export type AdminNavKey =
-  "admin-dashboard" | "admin-apps" | "admin-imports" | "admin-audit";
+  | "admin-dashboard"
+  | "admin-apps"
+  | "admin-imports"
+  | "admin-kamus-data"
+  | "admin-audit";
 
-const ADMIN_NAV_ITEMS: { key: AdminNavKey; label: string; href: string }[] = [
-  { key: "admin-dashboard", label: "Dashboard", href: "/admin/dashboard" },
-  { key: "admin-apps", label: "Aplikasi", href: "/admin/apps" },
-  { key: "admin-imports", label: "Imports", href: "/admin/imports" },
-  { key: "admin-audit", label: "Log aktivitas", href: "/a/log" },
+const ADMIN_NAV_ITEMS: {
+  key: AdminNavKey;
+  label: string;
+  href: string;
+  icon: SidebarIconName;
+}[] = [
+  {
+    key: "admin-dashboard",
+    label: "Dashboard",
+    href: "/admin/dashboard",
+    icon: "data",
+  },
+  { key: "admin-apps", label: "Aplikasi", href: "/admin/apps", icon: "apps" },
+  {
+    key: "admin-imports",
+    label: "Imports",
+    href: "/admin/imports",
+    icon: "upload",
+  },
+  {
+    key: "admin-kamus-data",
+    label: "Kamus data",
+    href: "/admin/kamus-data",
+    icon: "kamus-data",
+  },
+  {
+    key: "admin-audit",
+    label: "Log aktivitas",
+    href: "/a/log",
+    icon: "log",
+  },
 ];
 
 type AdminShellProps = {
@@ -35,23 +65,16 @@ export function AdminShell({
   activeNav,
   children,
 }: AdminShellProps) {
-  const router = useRouter();
-  const logoutMutation = useLogoutMutation();
   const session = useSyncExternalStore(
     subscribeAdminSession,
     readAdminSession,
     getServerAdminSnapshot,
   );
 
-  async function handleLogout() {
-    await logoutMutation.mutateAsync().catch(() => undefined);
-    router.push("/login");
-  }
-
   return (
     <AdminAuthGuard>
       <div className="flex min-h-screen w-full bg-canvas">
-        <aside className="hidden w-[240px] shrink-0 flex-col gap-3 border-r border-border bg-surface p-5 lg:flex">
+        <aside className="hidden w-[240px] shrink-0 flex-col gap-3 border-r border-border bg-surface p-5 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:overflow-y-auto">
           <Link href="/" className="flex flex-col gap-3">
             <Image
               src={filkomLogo}
@@ -73,7 +96,7 @@ export function AdminShell({
 
           <nav
             aria-label="Admin navigation"
-            className="mt-2 flex w-[196px] flex-col gap-2"
+            className="mt-2 flex w-full flex-col gap-2"
           >
             {ADMIN_NAV_ITEMS.map((item) => {
               const isActive = item.key === activeNav;
@@ -84,11 +107,12 @@ export function AdminShell({
                   aria-current={isActive ? "page" : undefined}
                   className={
                     isActive
-                      ? "rounded-lg border-l-4 border-brand bg-brand-soft p-3 text-[14px] font-medium leading-[1.45] text-text-primary"
-                      : "rounded-lg p-3 text-[14px] font-medium leading-[1.45] text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary"
+                      ? "flex items-center gap-3 rounded-lg border-l-4 border-brand bg-brand-soft p-3 text-[14px] font-medium leading-[1.45] text-brand"
+                      : "flex items-center gap-3 rounded-lg p-3 text-[14px] font-medium leading-[1.45] text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary"
                   }
                 >
-                  {item.label}
+                  <SidebarNavIcon name={item.icon} />
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
@@ -96,32 +120,18 @@ export function AdminShell({
 
           <div className="flex-1" />
 
-          <DatasetStatusCard className="w-[196px] gap-2 p-4" />
+          <DatasetStatusCard className="w-full gap-2 p-4" />
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-5 py-4">
-            <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
+        <div className="flex min-w-0 flex-1 flex-col lg:pl-[240px]">
+          <header className="flex h-[72px] items-center justify-between gap-3 border-b border-[#D6DEE8] bg-white px-5 lg:px-[40px]">
+            <p className="text-[14px] font-normal leading-[1.45] text-[#4B5C71]">
               {breadcrumb}
             </p>
-            <div className="flex items-center gap-3">
-              <span className="text-[12px] font-medium text-text-primary">
-                {session?.name ?? "Admin Data"}
-              </span>
-              <Link
-                href="/"
-                className="rounded-lg border border-border bg-surface px-3 py-1.5 text-[12px] font-medium text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary"
-              >
-                Halaman Publik
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-[12px] font-semibold text-danger transition-colors hover:bg-danger-soft"
-              >
-                Keluar
-              </button>
-            </div>
+            <AccountSwitcher
+              activeRole="admin"
+              displayLabel={session?.name ?? "Admin Data"}
+            />
           </header>
 
           <nav

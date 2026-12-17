@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useAppsQuery } from "@/features/apps/hooks";
+import { useAppQuery, useAppsQuery } from "@/features/apps/hooks";
 import { mapContextLabel, mapSentimentLabel } from "@/features/reviews/api";
 import { useReviewsQuery } from "@/features/reviews/hooks";
 import type { BackendReview, ReviewsSortBy } from "@/features/reviews/types";
@@ -239,11 +239,19 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
   const [sortBy, setSortBy] = useState<ReviewsSortBy>("newest");
 
   const appsQuery = useAppsQuery();
+  const appDetailQuery = useAppQuery(appId);
   const app = useMemo(() => {
+    if (appId) {
+      if (appDetailQuery.data) return appDetailQuery.data;
+      const list = appsQuery.data ?? [];
+      return list.find((item) => item.id === appId) ?? null;
+    }
     const list = appsQuery.data ?? [];
-    if (!appId) return list[0] ?? null;
-    return list.find((item) => item.id === appId) ?? null;
-  }, [appsQuery.data, appId]);
+    return list[0] ?? null;
+  }, [appId, appDetailQuery.data, appsQuery.data]);
+  const isAppLoading = appId
+    ? appDetailQuery.isLoading && !app
+    : appsQuery.isLoading;
   const resolvedAppId = app?.id ?? "";
 
   const statsReviewsQuery = useReviewsQuery({
@@ -298,7 +306,7 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
     };
   }, [sampleReviews]);
 
-  if (appsQuery.isLoading) {
+  if (isAppLoading) {
     return (
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 md:px-8">
         <div className="h-24 animate-pulse rounded-[12px] border border-border bg-surface p-5" />
