@@ -1,29 +1,38 @@
 export type MetricTone =
   "brand" | "neutral" | "success" | "danger" | "warning" | "purple";
 
-const TONE_STYLES: Record<MetricTone, { card: string; value: string }> = {
+const TONE_STYLES: Record<
+  MetricTone,
+  { accent: string; surface: string; value: string }
+> = {
   brand: {
-    card: "border-t-[3px] border-t-brand bg-surface",
+    accent: "border-t-[3px] border-t-brand",
+    surface: "bg-surface",
     value: "text-brand",
   },
   neutral: {
-    card: "border-t-[3px] border-t-brand bg-surface",
+    accent: "border-t-[3px] border-t-brand",
+    surface: "bg-surface",
     value: "text-text-primary",
   },
   success: {
-    card: "border-t-[3px] border-t-success bg-success-soft",
+    accent: "border-t-[3px] border-t-success",
+    surface: "bg-success-soft",
     value: "text-success",
   },
   danger: {
-    card: "border-t-[3px] border-t-danger bg-danger-soft",
+    accent: "border-t-[3px] border-t-danger",
+    surface: "bg-danger-soft",
     value: "text-danger",
   },
   warning: {
-    card: "border-t-[3px] border-t-warning bg-warning-soft",
+    accent: "border-t-[3px] border-t-warning",
+    surface: "bg-warning-soft",
     value: "text-text-primary",
   },
   purple: {
-    card: "border-t-[3px] border-t-purple bg-surface",
+    accent: "border-t-[3px] border-t-purple",
+    surface: "bg-surface",
     value: "text-purple",
   },
 };
@@ -33,6 +42,7 @@ type MetricCardProps = {
   value: string;
   detail: string;
   tone?: MetricTone;
+  accent?: boolean;
 };
 
 export function MetricCard({
@@ -40,12 +50,13 @@ export function MetricCard({
   value,
   detail,
   tone = "brand",
+  accent = true,
 }: MetricCardProps) {
   const styles = TONE_STYLES[tone];
 
   return (
     <div
-      className={`flex flex-col gap-2 rounded-[12px] p-5 shadow-[var(--shadow-card)] ${styles.card}`}
+      className={`flex flex-col gap-2 rounded-[12px] p-5 shadow-[var(--shadow-card)] ${styles.surface} ${accent ? styles.accent : "border border-border"}`}
     >
       <span className="text-[13px] font-normal leading-[1.45] text-text-secondary">
         {label}

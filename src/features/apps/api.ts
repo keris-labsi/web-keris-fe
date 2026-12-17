@@ -1,6 +1,7 @@
 import { apiClient } from "@/shared/services/api-client";
 import type {
   BackendApp,
+  BackendAppStats,
   BackendCategory,
   CreateAppPayload,
   CreateCategoryPayload,
@@ -57,6 +58,13 @@ export async function createCategory(
     "/api/v1/categories",
     payload,
     { auth: true },
+  );
+  return res.data;
+}
+
+export async function fetchAppStats(appId: string): Promise<BackendAppStats> {
+  const res = await apiClient.get<DataEnvelope<BackendAppStats>>(
+    `/api/v1/stats/${encodeURIComponent(appId)}`,
   );
   return res.data;
 }

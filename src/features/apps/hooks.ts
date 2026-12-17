@@ -1,9 +1,15 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   createApps,
   createCategory,
+  fetchAppStats,
   fetchApps,
   fetchCategories,
   updateApp,
@@ -16,6 +22,20 @@ import type {
 
 export const APPS_QUERY_KEY = ["apps"] as const;
 export const CATEGORIES_QUERY_KEY = ["categories"] as const;
+
+export function appStatsQueryKey(appId: string) {
+  return ["app-stats", appId] as const;
+}
+
+export function useAppStatsQueries(appIds: string[]) {
+  return useQueries({
+    queries: appIds.map((appId) => ({
+      queryKey: appStatsQueryKey(appId),
+      queryFn: () => fetchAppStats(appId),
+      staleTime: 60_000,
+    })),
+  });
+}
 
 export function useAppsQuery() {
   return useQuery({

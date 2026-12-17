@@ -58,7 +58,7 @@ export function UniversalSearchBar({
           <button
             type="button"
             onClick={onSecondaryChipClick}
-            className="rounded-lg border border-border bg-surface px-3 py-2 text-[12px] font-semibold leading-[1.45] text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary cursor-pointer"
+            className="rounded-lg border border-border bg-surface px-6 py-3 text-[12px] font-semibold leading-[1.45] text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary cursor-pointer"
           >
             {secondaryChipLabel}
           </button>

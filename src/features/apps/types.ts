@@ -12,6 +12,43 @@ export type BackendCategory = {
   name: string;
 };
 
+export type BackendAppStatsMetric = {
+  count: number;
+  functional_percentage: number;
+  organizational_percentage: number;
+};
+
+export type BackendSentimentPoint = {
+  date: string;
+  score: number | null;
+  positive: number;
+  negative: number;
+};
+
+export type BackendVersionChange = {
+  date: string;
+  version: string;
+};
+
+export type BackendSentimentDynamics = {
+  range: "1m" | "3m" | "6m" | "1y";
+  window_days: number;
+  overall_score: number | null;
+  start_date: string;
+  end_date: string;
+  points: BackendSentimentPoint[];
+  version_changes: BackendVersionChange[];
+};
+
+export type BackendAppStats = {
+  app_id: string;
+  reviews: number;
+  positive: BackendAppStatsMetric;
+  negative: BackendAppStatsMetric;
+  neutral: number;
+  sentiment_dynamics: BackendSentimentDynamics;
+};
+
 export type CreateAppPayload = {
   name: string;
   play_store_id: string;
