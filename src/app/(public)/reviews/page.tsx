@@ -1,4 +1,4 @@
-import { ReviewsExplorerView } from "@/features/reviews/containers/ReviewsExplorerView";
+import { ReviewsExplorerView } from "@/features/analyst/reviews/containers/ReviewsExplorerView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function ReviewsPage() {

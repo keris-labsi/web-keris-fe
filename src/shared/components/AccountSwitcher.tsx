@@ -18,7 +18,7 @@ const ACCOUNT_OPTIONS: AccountOption[] = [
     role: "analyst",
     label: "Analyst / PM",
     description: "Aplikasi, insight, evaluasi & rekomendasi",
-    href: "/apps",
+    href: "/analisis",
   },
   {
     role: "cs",

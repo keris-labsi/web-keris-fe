@@ -1,4 +1,4 @@
-import { AppDirectoryView } from "@/features/apps/containers/AppDirectoryView";
+import { AppDirectoryView } from "@/features/analyst/apps/containers/AppDirectoryView";
 import { PublicShell } from "@/shared/components/PublicShell";
 
 export default function AppsPage() {

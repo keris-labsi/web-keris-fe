@@ -1,4 +1,4 @@
-import { AiModeView } from "@/features/ai-mode/containers/AiModeView";
+import { AiModeView } from "@/features/analyst/ai-mode/containers/AiModeView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function AiModePage() {

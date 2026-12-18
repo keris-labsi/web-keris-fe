@@ -1,4 +1,4 @@
-import { EvaluationView } from "@/features/evaluasi/containers/EvaluationView";
+import { EvaluationView } from "@/features/analyst/evaluasi/containers/EvaluationView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function EvaluasiPage() {

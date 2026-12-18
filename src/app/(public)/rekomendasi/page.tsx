@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RecommendationsView } from "@/features/rekomendasi/containers/RecommendationsView";
+import { RecommendationsView } from "@/features/analyst/rekomendasi/containers/RecommendationsView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 type RekomendasiPageProps = {

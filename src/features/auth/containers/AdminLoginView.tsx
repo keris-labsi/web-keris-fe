@@ -33,7 +33,7 @@ const ROLE_TO_WORKSPACE: Record<RoleId, WorkspaceRole> = {
 };
 
 const ROLE_DESTINATION: Record<RoleId, string> = {
-  "analyst-pm": "/apps",
+  "analyst-pm": "/analisis",
   "customer-service": "/antrean-layanan",
   "admin-data": "/admin/dashboard",
 };
@@ -114,6 +114,7 @@ export function AdminLoginView() {
       const [firstName, ...rest] = trimmedName.split(/\s+/);
       const lastName = rest.length > 0 ? rest.join(" ") : "-";
       const workspaceRole = ROLE_TO_WORKSPACE[selectedRole];
+      const apiRole = workspaceRole === "admin" ? "admin" : "user";
 
       try {
         await registerMutation.mutateAsync({
@@ -121,7 +122,7 @@ export function AdminLoginView() {
           last_name: lastName,
           email: trimmedEmail,
           password,
-          role: workspaceRole,
+          role: apiRole,
         });
 
         writeStoredRole(workspaceRole);

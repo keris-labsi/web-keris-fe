@@ -1,4 +1,4 @@
-import { AdminAuditLogView } from "@/features/admin/containers/AdminAuditLogView";
+import { AdminAuditLogView } from "@/features/admin/log/containers/AdminAuditLogView";
 import { AdminShell } from "@/shared/components/AdminShell";
 
 export default function ActivityLogPage() {

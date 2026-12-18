@@ -1,4 +1,4 @@
-import { AdminPreprocessView } from "@/features/admin/containers/AdminPreprocessView";
+import { AdminPreprocessView } from "@/features/admin/preprocessing/containers/AdminPreprocessView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function AdminPreprocessingPage() {

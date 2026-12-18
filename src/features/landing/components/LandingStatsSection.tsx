@@ -1,6 +1,6 @@
 "use client";
 
-import { useAppsQuery, useCategoriesQuery } from "@/features/apps/hooks";
+import { useAppsQuery, useCategoriesQuery } from "@/shared/api/apps/hooks";
 
 export function LandingStatsSection() {
   const appsQuery = useAppsQuery();

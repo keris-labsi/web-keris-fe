@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AppAnalyticsView } from "@/features/analytics/containers/AppAnalyticsView";
+import { AppAnalyticsView } from "@/features/analyst/analisis/containers/AppAnalyticsView";
 import { PublicShell } from "@/shared/components/PublicShell";
 
 type AppDetailPageProps = {

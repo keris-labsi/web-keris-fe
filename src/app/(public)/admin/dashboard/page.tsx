@@ -1,4 +1,4 @@
-import { AdminDashboardView } from "@/features/admin/containers/AdminDashboardView";
+import { AdminDashboardView } from "@/features/admin/dashboard/containers/AdminDashboardView";
 import { AdminShell } from "@/shared/components/AdminShell";
 
 export default function AdminDashboardPage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useImportsQuery } from "@/features/imports/hooks";
+import { useImportsQuery } from "@/shared/api/imports/hooks";
 
 type DatasetStatusCardProps = {
   className?: string;

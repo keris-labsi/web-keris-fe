@@ -1,4 +1,4 @@
-import { AdminLabelingView } from "@/features/admin/containers/AdminLabelingView";
+import { AdminLabelingView } from "@/features/admin/pelabelan/containers/AdminLabelingView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function AdminPelabelanPage() {

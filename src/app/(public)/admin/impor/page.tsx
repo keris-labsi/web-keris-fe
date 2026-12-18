@@ -1,4 +1,4 @@
-import { AdminUploadView } from "@/features/admin/containers/AdminUploadView";
+import { AdminUploadView } from "@/features/admin/impor/containers/AdminUploadView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function AdminImporPage() {

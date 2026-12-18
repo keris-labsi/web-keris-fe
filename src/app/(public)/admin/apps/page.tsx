@@ -1,4 +1,4 @@
-import { AdminAppsView } from "@/features/admin/containers/AdminAppsView";
+import { AdminAppsView } from "@/features/admin/apps/containers/AdminAppsView";
 import { AdminShell } from "@/shared/components/AdminShell";
 
 export default function AdminAppsPage() {

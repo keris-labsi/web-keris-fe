@@ -6,7 +6,7 @@ export const ROLE_OPTIONS: RoleOption[] = [
     title: "Analyst / PM",
     description: "Jelajahi aplikasi, insight, evaluasi,\ndan rekomendasi.",
     ctaLabel: "Masuk sebagai Analyst / PM",
-    href: "/apps",
+    href: "/analisis",
   },
   {
     id: "customer-service",

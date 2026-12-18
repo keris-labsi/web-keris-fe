@@ -1,4 +1,4 @@
-import { AdminDatasetView } from "@/features/admin/containers/AdminDatasetView";
+import { AdminDatasetView } from "@/features/admin/dataset/containers/AdminDatasetView";
 import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function AdminDatasetPage() {
