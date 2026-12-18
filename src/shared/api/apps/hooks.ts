@@ -6,6 +6,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { fetchPlayStoreIcon } from "@/shared/services/play-store-icon-client";
 import {
   createApps,
   createCategories,
@@ -38,6 +39,22 @@ export function appStatsQueryKey(appId: string, params?: FetchAppStatsParams) {
     params?.range ?? "1m",
     params?.window ?? null,
   ] as const;
+}
+
+export function playStoreIconQueryKey(playStoreId: string) {
+  return ["play-store-icon", playStoreId] as const;
+}
+
+export function usePlayStoreIconQuery(playStoreId?: string) {
+  const normalized = playStoreId?.trim() ?? "";
+  return useQuery({
+    queryKey: playStoreIconQueryKey(normalized),
+    queryFn: () => fetchPlayStoreIcon(normalized),
+    enabled: Boolean(normalized),
+    staleTime: 24 * 60 * 60 * 1000,
+    gcTime: 24 * 60 * 60 * 1000,
+    retry: false,
+  });
 }
 
 export function useAppStatsQuery(appId?: string, params?: FetchAppStatsParams) {

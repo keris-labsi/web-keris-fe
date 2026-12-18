@@ -309,6 +309,7 @@ export function AdminDashboardView() {
                 key={app.id}
                 id={app.id}
                 name={app.name}
+                playStoreId={app.play_store_id}
                 category={app.category}
                 reviewCount={stats ? stats.reviews : null}
                 positivePct={positivePct}

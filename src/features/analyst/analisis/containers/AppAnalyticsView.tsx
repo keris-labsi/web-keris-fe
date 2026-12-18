@@ -356,7 +356,12 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 md:px-8">
       <div className="flex flex-col gap-4 rounded-[12px] border border-border bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <AppLogo slug={app.id} name={app.name} size="lg" />
+          <AppLogo
+            slug={app.id}
+            name={app.name}
+            playStoreId={app.play_store_id}
+            size="lg"
+          />
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-[24px] font-bold leading-tight text-text-primary md:text-[28px]">
