@@ -1,6 +1,9 @@
 "use client";
 
-import type { BackendSentimentDynamics, StatsRange } from "@/shared/api/apps/types";
+import type {
+  BackendSentimentDynamics,
+  StatsRange,
+} from "@/shared/api/apps/types";
 import { FilterChip } from "@/shared/components/ui/FilterChip";
 import { TIMEFRAME_OPTIONS } from "../constants";
 

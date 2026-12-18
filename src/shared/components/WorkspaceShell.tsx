@@ -40,7 +40,12 @@ type NavItemConfig = {
 
 const ROLE_NAV_ITEMS: Record<WorkspaceRole, NavItemConfig[]> = {
   analyst: [
-    { key: "apps", label: "Semua aplikasi", href: "/analyst/apps", icon: "apps" },
+    {
+      key: "apps",
+      label: "Semua aplikasi",
+      href: "/analyst/apps",
+      icon: "apps",
+    },
     { key: "ai-mode", label: "AI mode", href: "/ai-mode", icon: "ai-mode" },
     {
       key: "analytics",
@@ -68,7 +73,12 @@ const ROLE_NAV_ITEMS: Record<WorkspaceRole, NavItemConfig[]> = {
     },
   ],
   cs: [
-    { key: "apps", label: "Semua aplikasi", href: "/analyst/apps", icon: "apps" },
+    {
+      key: "apps",
+      label: "Semua aplikasi",
+      href: "/analyst/apps",
+      icon: "apps",
+    },
     { key: "ai-mode", label: "AI mode", href: "/ai-mode", icon: "ai-mode" },
     {
       key: "analytics",

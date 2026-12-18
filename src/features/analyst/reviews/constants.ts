@@ -1,4 +1,8 @@
-import type { IssueClassification, ReviewItem, ReviewSentiment } from "@/shared/api/reviews/types";
+import type {
+  IssueClassification,
+  ReviewItem,
+  ReviewSentiment,
+} from "@/shared/api/reviews/types";
 
 export const SENTIMENT_FILTERS: ReviewSentiment[] = [
   "Semua",

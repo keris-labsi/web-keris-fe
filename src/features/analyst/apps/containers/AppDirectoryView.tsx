@@ -10,7 +10,9 @@ type AppDirectoryViewProps = {
   variant?: "public" | "workspace";
 };
 
-export function AppDirectoryView({ variant = "public" }: AppDirectoryViewProps) {
+export function AppDirectoryView({
+  variant = "public",
+}: AppDirectoryViewProps) {
   const isWorkspace = variant === "workspace";
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] =
