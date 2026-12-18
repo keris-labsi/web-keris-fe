@@ -46,6 +46,8 @@ export function useAppStatsQuery(appId?: string, params?: FetchAppStatsParams) {
     queryFn: () => fetchAppStats(appId!, params),
     enabled: Boolean(appId),
     staleTime: 60_000,
+    placeholderData: (previousData) =>
+      previousData?.app_id === appId ? previousData : undefined,
   });
 }
 
