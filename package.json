@@ -13,6 +13,7 @@
     "prepare": "[ -d .git ] && git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@mradex77/google-play-scraper": "^1.6.0",
     "@tanstack/react-query": "^5.108.7",
     "next": "16.5.1",
     "react": "19.3.1",

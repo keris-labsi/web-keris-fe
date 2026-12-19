@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { AppLogo } from "@/shared/components/AppLogo";
 
 type AppSummaryCardProps = {
   id: string;
   name: string;
+  playStoreId?: string;
   category: string;
   reviewCount: number | null;
   positivePct: number | null;
@@ -31,6 +33,7 @@ function formatSentiment(
 export function AppSummaryCard({
   id,
   name,
+  playStoreId,
   category,
   reviewCount,
   positivePct,
@@ -42,13 +45,16 @@ export function AppSummaryCard({
       href={`/apps/${id}`}
       className="flex flex-col gap-3 rounded-[12px] border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:border-brand"
     >
-      <div className="flex flex-col gap-1">
-        <h3 className="text-[17px] font-bold leading-snug text-text-primary">
-          {name}
-        </h3>
-        <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-          {category || "Umum"} · Android
-        </p>
+      <div className="flex items-center gap-3">
+        <AppLogo slug={id} name={name} playStoreId={playStoreId} size="sm" />
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h3 className="truncate text-[17px] font-bold leading-snug text-text-primary">
+            {name}
+          </h3>
+          <p className="truncate text-[12px] font-normal leading-[1.45] text-text-secondary">
+            {category || "Umum"} · Android
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-col gap-1">

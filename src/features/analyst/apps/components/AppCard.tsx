@@ -18,7 +18,12 @@ export function AppCard({ app, href }: AppCardProps) {
       <div className="flex flex-col gap-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <AppLogo slug={app.slug} name={app.name} size="md" />
+            <AppLogo
+              slug={app.slug}
+              name={app.name}
+              playStoreId={app.playStoreId}
+              size="md"
+            />
             <div className="flex min-w-0 flex-col gap-0.5">
               <h3 className="truncate text-[16px] font-bold leading-snug text-[#192334] transition-colors group-hover:text-[#006F99]">
                 {app.name}

@@ -340,7 +340,12 @@ export function AdminAppsView() {
               key={app.id}
               className="flex items-start gap-4 rounded-[12px] border border-border bg-surface p-5 shadow-[var(--shadow-card)]"
             >
-              <AppLogo slug={app.id} name={app.name} size="md" />
+              <AppLogo
+                slug={app.id}
+                name={app.name}
+                playStoreId={app.play_store_id}
+                size="md"
+              />
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">

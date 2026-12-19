@@ -66,10 +66,10 @@ export function AdminImportsView() {
   const deleteImportMutation = useDeleteImportMutation();
 
   const apps = useMemo(() => appsQuery.data ?? [], [appsQuery.data]);
-  const appNameById = useMemo(() => {
-    const map = new Map<string, string>();
+  const appById = useMemo(() => {
+    const map = new Map<string, (typeof apps)[number]>();
     for (const app of apps) {
-      map.set(app.id, app.name);
+      map.set(app.id, app);
     }
     return map;
   }, [apps]);
@@ -237,7 +237,8 @@ export function AdminImportsView() {
         ) : (
           filteredImports.map((item) => {
             const isExpanded = expandedId === item.id;
-            const appName = appNameById.get(item.app_id) ?? item.app_id;
+            const app = appById.get(item.app_id);
+            const appName = app?.name ?? item.app_id;
             const statusStyle = STATUS_STYLE[item.status] ?? {
               label: item.status,
               badge: "bg-canvas text-text-secondary",
@@ -250,7 +251,12 @@ export function AdminImportsView() {
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-3.5">
-                    <AppLogo slug={item.app_id} name={appName} size="md" />
+                    <AppLogo
+                      slug={item.app_id}
+                      name={appName}
+                      playStoreId={app?.play_store_id}
+                      size="md"
+                    />
                     <div className="flex flex-col gap-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="text-[15px] font-semibold text-text-primary">

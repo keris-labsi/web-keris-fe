@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   useAppQuery,
   useAppStatsQuery,
@@ -117,6 +117,13 @@ function SentimentBreakdownCard({
 }
 
 const REVIEWS_PER_PAGE = 10;
+const WINDOW_DEBOUNCE_MS = 1500;
+const MIN_WINDOW_DAYS = 1;
+const MAX_WINDOW_DAYS = 90;
+
+function getDefaultWindowForRange(range: StatsRange): number {
+  return range === "6m" || range === "1y" ? 30 : 7;
+}
 
 function toSentimentCardData(
   metric: BackendAppStatsMetric | undefined,
@@ -219,6 +226,39 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState<ReviewsSortBy>("newest");
   const [timeframe, setTimeframe] = useState<StatsRange>("1m");
+  const [windowInput, setWindowInput] = useState<number>(() =>
+    getDefaultWindowForRange("1m"),
+  );
+  const [debouncedWindow, setDebouncedWindow] = useState<number>(() =>
+    getDefaultWindowForRange("1m"),
+  );
+  const [hasCustomWindow, setHasCustomWindow] = useState(false);
+
+  useEffect(() => {
+    if (windowInput === debouncedWindow) return;
+    const timer = window.setTimeout(() => {
+      setDebouncedWindow(windowInput);
+    }, WINDOW_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [windowInput, debouncedWindow]);
+
+  const handleTimeframeChange = (nextTimeframe: StatsRange) => {
+    setTimeframe(nextTimeframe);
+    if (!hasCustomWindow) {
+      const defaultWindow = getDefaultWindowForRange(nextTimeframe);
+      setWindowInput(defaultWindow);
+      setDebouncedWindow(defaultWindow);
+    }
+  };
+
+  const handleWindowDaysChange = (nextWindow: number) => {
+    const clamped = Math.max(
+      MIN_WINDOW_DAYS,
+      Math.min(MAX_WINDOW_DAYS, Math.round(nextWindow)),
+    );
+    setHasCustomWindow(true);
+    setWindowInput(clamped);
+  };
 
   const appsQuery = useAppsQuery();
   const appDetailQuery = useAppQuery(appId);
@@ -236,7 +276,10 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
     : appsQuery.isLoading;
   const resolvedAppId = app?.id ?? "";
 
-  const statsQuery = useAppStatsQuery(resolvedAppId, { range: timeframe });
+  const statsQuery = useAppStatsQuery(resolvedAppId, {
+    range: timeframe,
+    window: debouncedWindow,
+  });
 
   const paginatedReviewsQuery = useReviewsQuery({
     appId: resolvedAppId,
@@ -313,7 +356,12 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 md:px-8">
       <div className="flex flex-col gap-4 rounded-[12px] border border-border bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <AppLogo slug={app.id} name={app.name} size="lg" />
+          <AppLogo
+            slug={app.id}
+            name={app.name}
+            playStoreId={app.play_store_id}
+            size="lg"
+          />
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-[24px] font-bold leading-tight text-text-primary md:text-[28px]">
@@ -392,7 +440,10 @@ export function AppAnalyticsView({ appId }: AppAnalyticsViewProps) {
           <SentimentTrendChart
             dynamics={analytics.dynamics}
             timeframe={timeframe}
-            onTimeframeChange={setTimeframe}
+            onTimeframeChange={handleTimeframeChange}
+            windowDays={windowInput}
+            onWindowDaysChange={handleWindowDaysChange}
+            isWindowPending={windowInput !== debouncedWindow}
             isLoading={statsQuery.isFetching}
           />
         </section>
