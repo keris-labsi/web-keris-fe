@@ -91,6 +91,7 @@ async function parseErrorResponse(res: Response): Promise<ApiClientError> {
   try {
     if (contentType.includes("application/json")) {
       const payload = (await res.json()) as {
+        message?: string;
         error?:
           | string
           | {
@@ -107,6 +108,8 @@ async function parseErrorResponse(res: Response): Promise<ApiClientError> {
         code = payload.error.code;
         message = payload.error.message || message;
         details = payload.error.details;
+      } else if (typeof payload.message === "string" && payload.message.trim()) {
+        message = payload.message.trim();
       }
 
       if (payload.missing_columns) {
