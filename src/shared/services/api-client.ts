@@ -108,7 +108,10 @@ async function parseErrorResponse(res: Response): Promise<ApiClientError> {
         code = payload.error.code;
         message = payload.error.message || message;
         details = payload.error.details;
-      } else if (typeof payload.message === "string" && payload.message.trim()) {
+      } else if (
+        typeof payload.message === "string" &&
+        payload.message.trim()
+      ) {
         message = payload.message.trim();
       }
 
